@@ -1,43 +1,31 @@
 ---
 title: Automation
-description: Decide what Verbolica does on its own and what waits for a person.
+description: The approval window, what runs on its own, and who approves a brand's work.
 icon: SlidersHorizontal
 ---
 
-Each brand's **Automation** page (**Brand Settings → More brand settings → Automation**) controls how much happens without a person.
+Each brand's **Automation** page (in **Brand Settings**) is the one place that controls what happens without a person.
 
-![The Automation page](/screenshots/automation.webp)
+## The approval window
 
-## Autonomy level
+Every request for approval, and every piece of work [Gail](/docs/strategist/ai-agent) tells you she's about to do, goes ahead when nobody answers in time.
 
-Choose one of three levels for the Strategist's recommendations:
+- **Days before it goes ahead:** from 0 to 30. At 0, requests pass at the next check, which is fully automated.
+- Gail always waits at least a day after telling you, even at 0, so there's always time to stop her.
+- A reminder goes out after 3 days if the window is long enough.
 
-| Level | What happens |
-|---|---|
-| **Advise** | Recommendations wait for you. Nothing the system suggests runs on its own. |
-| **Copilot** | A recommendation nobody dismisses within the window is written and sent for approval, and waits for a person to approve it. |
-| **Autopilot** | A recommendation nobody dismisses within the window is written and sent for approval, and goes ahead if nobody answers. |
-
-You can set a default level and override it per channel. Turning the level down cancels anything waiting to run.
-
-## What silence means
-
-Controls approval requests that nobody answers:
-
-- **Approvals pass on their own:** when on, an unanswered request is approved after the number of days you choose.
-- **Days before a request passes:** from 0 to 30. At 0, requests pass at the next daily check, which is fully automated. A reminder goes out after 3 days if the window is long enough.
-
-See [Approvals](/docs/content/approvals).
+There is no "off": if work isn't approved or stopped within 30 days, it goes ahead. See [Approvals](/docs/content/approvals).
 
 ## What the automation is allowed to do
 
+- **Client signs off before an edit goes live:** changes to something already live wait for the client.
 - **Keep publishing to weekdays:** automatic scheduling never picks a Saturday or Sunday.
-- **Illustrate AI-written posts:** adds an AI-generated image, in the brand's style, to posts the Strategist writes.
+- **Illustrate AI-written posts:** adds an AI-generated image, in the brand's style, to posts Gail writes.
 
 ## Approvers
 
 The **Approvers** card sets who is asked to approve this brand's work. See [Approvals](/docs/content/approvals#who-the-approvers-are).
 
-<Callout type="warn">
-  Autopilot combined with auto-approval means content can go live with no human reading it. Use it only with a client who has agreed to that.
-</Callout>
+## Who can reach Gail
+
+Her email address for this brand (if the workspace has the agency add-on) and the contacts allowed to instruct or observe her. See [Gail, your AI agent](/docs/strategist/ai-agent#set-her-up-for-a-brand).

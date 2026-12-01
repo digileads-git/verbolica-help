@@ -1,12 +1,34 @@
 ---
-title: MCP server
-description: Connect AI agents and assistants to Verbolica through the Model Context Protocol.
+title: Connect your AI
+description: Use Claude, ChatGPT or any AI assistant that supports MCP to work in Verbolica, as yourself.
 icon: Cable
 ---
 
-Verbolica runs an **MCP server**, so AI assistants and agents that support the Model Context Protocol can use Verbolica's marketing tools: reading a brand's performance, planning content, writing drafts and more.
+Verbolica is built for AI to work in. Connect the AI assistant you already use (Claude, ChatGPT, or any app that supports the Model Context Protocol) and it can do everything Gail can do in the chat: read a brand's performance, plan campaigns, write and design, save finished work, and send it for approval.
 
-## Connect
+## Connect an AI app
+
+1. Copy the connector address: `https://app.verbolica.com/api/mcp`. Workspace owners also find it in **Settings → Integrations** under **Connect your AI**.
+2. In your AI app, add a **custom connector** with that address.
+3. Sign in to Verbolica when the app asks, and press **Allow**.
+
+That's it. The connection appears under **Settings → Integrations** as an API key named after the app. Revoke it to disconnect.
+
+## What it can do
+
+A connected AI works **as you**: with your role, only on the brands you can see, and with your name on the work it does. It has the same tools as the chat, including:
+
+- reading performance, rankings, AI visibility and the brand audit
+- the brand kit: palette, fonts, logos, patterns and live pages
+- planning campaigns and writing and editing content
+- **saving finished work as it is**: a page you designed with your AI goes into the website builder, a post or blog you wrote becomes a draft, a designed document becomes a lead magnet with its PDF. Nothing is redone, and no credits are spent saving it.
+- sending work for approval
+
+Nothing an AI makes goes live without the approvals your brand already uses. Work it asks Verbolica to do (writing, designing, images) spends the brand's credits, exactly as in the app.
+
+## Connect with an API key
+
+For your own agents and scripts, use an API key instead of signing in:
 
 | Setting | Value |
 |---|---|
@@ -14,9 +36,7 @@ Verbolica runs an **MCP server**, so AI assistants and agents that support the M
 | **Transport** | HTTP, JSON-RPC 2.0 |
 | **Authentication** | `Authorization: Bearer dk_your_key` |
 
-Use an API key created in **Settings → Integrations**, as for the [REST API](/docs/developers/api). The agent acts as the team member the key is assigned to, and only within your workspace. The same limit of 60 requests a minute applies.
-
-## Find your brands
+Create the key in **Settings → Integrations**, as for the [REST API](/docs/developers/api). A key assigned to a team member works as that person, with the full set of tools. The limit is 60 requests a minute.
 
 Every tool works on one brand and needs its `brand_id`. List the brands your key can reach with:
 
@@ -25,12 +45,8 @@ curl https://app.verbolica.com/api/mcp/brands \
   -H "Authorization: Bearer dk_your_key"
 ```
 
-## Tools
-
-Call `tools/list` to see every available tool with its description and inputs. They cover the same ground as the Strategist in the app, including reading performance and rankings, planning campaigns, writing and editing drafts, submitting work for approval, and working with website pages.
-
-Work done through the MCP server spends the brand's credits, exactly as it would in the app.
+Call `tools/list` to see every tool with its description and inputs.
 
 <Callout type="warn" title="Treat a key like a password">
-  An API key can do real work and spend credits on every brand in your workspace. Keep it out of shared code and chat logs, and revoke it in **Settings → Integrations** if it leaks.
+  A connection can do real work and spend credits on every brand you can reach. Keep keys out of shared code and chat logs, and revoke a connection in **Settings → Integrations** if you no longer use it.
 </Callout>
