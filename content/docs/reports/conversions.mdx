@@ -13,11 +13,25 @@ icon: Funnel
 - **Leads** are form submissions, split into MQL and SQL. Forms labelled job application, support or spam are not counted. See [Leads and forms](/docs/reports/leads-and-forms).
 - **Visit to lead** is leads divided by visits.
 - **Website sales** are paid WooCommerce orders and their value. A refunded or cancelled order is taken off.
-- **Lead to sale** needs sales from your CRM, which Verbolica does not read yet.
+- **Lead to sale** is the share of the last 12 months' leads that became sales in your CRM.
+
+## Sales from the CRM
+
+Sales come from the client's CRM. To bring them in, click **Import deals (CSV)** and upload the CRM's deal export. Each deal is matched to its lead by the lead ID the website form sent to the CRM (see [Leads and forms](/docs/reports/leads-and-forms#what-each-lead-records)). A deal without one still counts as a sale, under "No tracked lead". Importing the same CRM again updates the deals already there, so a monthly export can simply be uploaded again.
+
+The columns read are the deal ID and name, stage or status (anything with "won" is a sale, "lost" is lost), amount and currency, close and create dates (2026-11-30 or 30/11/2026), and `vbl_lead_id`.
+
+Because sales can close months after the enquiry, the page shows three figures:
+
+- **Sales closed** this month, each credited to the channel its lead came from, however long ago. Below it: which months those leads arrived in.
+- **Close rate, 12 months:** the share of the last 12 months' leads that became sales.
+- **This month's leads won:** how many of this month's leads have closed so far. It rises as their deals close.
+
+Sales from the CRM also count on the page leaderboard and on each piece of content, beside website sales.
 
 ## GA4 beside Verbolica
 
-GA4 counts the events you have marked as key events. Verbolica counts every form submission itself. Both are shown, so you can see whether they agree ("GA4: 200, Verbolica: 198"). GA4 is usually a little lower, because cookie banners and ad blockers stop some visits being measured.
+GA4 counts the events you have marked as key events, whatever they are called (for example `contact_us` or `quote_requested`). Verbolica counts every form submission itself. Both are shown, so you can see whether they agree ("GA4: 200, Verbolica: 198"); GA4 purchases are compared with website sales. GA4 is usually a little lower, because cookie banners and ad blockers stop some visits being measured. If GA4 is higher, a tag may be firing on a button click rather than a completed submission, or a form may be one Verbolica cannot see.
 
 If GA4 shows no key events, nothing has been marked as a conversion in GA4. Verbolica sends `vbl_form_submit` and other events to GA4; marking one as a key event is your choice, in GA4 Admin → Events.
 
