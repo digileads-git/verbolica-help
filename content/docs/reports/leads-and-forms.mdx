@@ -1,0 +1,64 @@
+---
+title: Leads and forms
+description: How Verbolica counts leads, and how to tell it which forms bring them.
+icon: Sprout
+---
+
+## Where leads come from
+
+Every time someone fills in a form on the brand's website, the [WordPress plugin](/docs/connections/wordpress-plugin) records it, along with the channel and page the visitor first arrived from. The brand dashboard shows these under **Leads your content earned**, and the monthly report shows them under **What your content produced**.
+
+It works with Gravity Forms, Contact Form 7, WPForms, Elementor forms, Fluent Forms and Ninja Forms, with no setup for each form.
+
+## Every submission is a lead
+
+Every form submission counts, whether it came from a page Verbolica made or not. A visitor who declined the cookie, or arrived before attribution was switched on, still counts, under **Unknown channel**.
+
+## Lead stages
+
+Each form is labelled once with its stage:
+
+| Stage | Examples | Counts as a lead? |
+|---|---|---|
+| **MQL** | Downloads, checklists, newsletter sign-ups, registrations | Yes |
+| **SQL** | Quote requests, contact forms, bookings | Yes |
+| **Job application** | Careers and CV forms | No |
+| **Support** | Complaints, service requests | No |
+| **Spam** | Test forms | No |
+
+A form nobody has labelled yet still counts as a lead.
+
+## Label the forms
+
+Open the brand dashboard. Under **Leads your content earned**, click **Label forms**, or go to the brand's **Forms** page.
+
+- Every form that sent a fill in the last 90 days is listed, busiest first, with its page and how many fills it sent.
+- Gail suggests a stage from the form's name and page. Click **Confirm** to accept one, or **Accept suggestions** to accept them all.
+- To set a stage yourself, or change one, pick it from the form's dropdown.
+
+The stage applies straight away to every lead figure, including past months, on the dashboard, in reports and in campaign results. It is also sent to the website, so the `vbl_form_submit` event in GA4 carries it (Verbolica Connect 1.72.0 and later).
+
+You can also ask Gail in the chat: "which forms aren't labelled?" or "the CV form is job applications".
+
+Only your team can label forms; clients see the lead figures that result.
+
+## What each lead records
+
+With Verbolica Connect 1.72.0 and later, each lead also records:
+
+- **Its lead ID**, written into a hidden form field named `vbl_lead_id` if the form has one, so your CRM holds it too.
+- **Last touch:** how they arrived on the visit they converted on, which is often different from how they first found the site.
+- **The page that sent them to the form:** the last page they read before the contact or quote page.
+- **Ad click IDs** (Google, Meta, Microsoft), so you can import sales back into your ad accounts if you choose to.
+
+## Website sales
+
+A paid WooCommerce order is recorded as a sale, with the same attribution as a lead: the channel, the campaign, and the product or content page that sold it. A refund or cancellation reverses it.
+
+## WhatsApp chats
+
+A click on a WhatsApp link (wa.me or api.whatsapp.com) is recorded as a **WhatsApp chat**, beside email and phone clicks, because the chat is often the enquiry itself. Verbolica only sees the click, not whether a message was sent, so chats are shown next to leads and not added to them. It needs Verbolica Connect 1.72.0 or later.
+
+<Callout>
+Form counts that come from Google Analytics can't be split by form, because Analytics doesn't say which form was filled in. Only the plugin's own counts are labelled.
+</Callout>

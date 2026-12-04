@@ -1,0 +1,45 @@
+---
+title: Conversions
+description: Traffic, leads and sales for a month, and which channels and pages produced them.
+icon: Funnel
+---
+
+**Performance → Conversions** shows one month at a time, from visits to leads to sales. Use the arrows to move between months.
+
+## The month at a glance
+
+- **Website visits and users** come from Google Analytics (GA4).
+- **Social impressions** are for posts published that month.
+- **Leads** are form submissions, split into MQL and SQL. Forms labelled job application, support or spam are not counted. See [Leads and forms](/docs/reports/leads-and-forms).
+- **Visit to lead** is leads divided by visits.
+- **Website sales** are paid WooCommerce orders and their value. A refunded or cancelled order is taken off.
+- **Lead to sale** needs sales from your CRM, which Verbolica does not read yet.
+
+## GA4 beside Verbolica
+
+GA4 counts the events you have marked as key events. Verbolica counts every form submission itself. Both are shown, so you can see whether they agree ("GA4: 200, Verbolica: 198"). GA4 is usually a little lower, because cookie banners and ad blockers stop some visits being measured.
+
+If GA4 shows no key events, nothing has been marked as a conversion in GA4. Verbolica sends `vbl_form_submit` and other events to GA4; marking one as a key event is your choice, in GA4 Admin → Events.
+
+## Ad spend
+
+When Google Ads or Meta Ads is connected, the page shows spend, paid leads, cost per paid lead, and ROAS from website sales.
+
+## By channel and by campaign
+
+Each lead and sale is credited to the channel that first brought the visitor: Organic Search, Paid Search (down to the campaign), Organic Social, Email and so on. Visits per channel come from GA4. GA4's "Cross-network" (Google Performance Max) is counted with Paid Search.
+
+## Pages that produced leads and sales
+
+Every page that played a part in a lead or a sale, including pages Verbolica did not make (pages we made are marked **Ours**):
+
+- **Brought them in:** the visit started on this page.
+- **Sent them to the form:** the last page they read before the contact or quote page. This needs Verbolica Connect 1.72.0 or later.
+
+Each piece of content also shows its own leads and sales on its page in Verbolica.
+
+## Tracking check
+
+Your team (not clients) sees a tracking check at the bottom: anything that makes the figures incomplete, with what to do about it. For example, an out-of-date plugin, forms not labelled, a busy form that has gone quiet, ad links with a broken campaign template, GA4 with no key events, or GA4 not receiving Verbolica's events. Gail also reads it every week and raises problems in her Monday brief.
+
+You can ask Gail in the chat too: "which pages produced leads last month?"
