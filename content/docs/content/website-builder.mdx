@@ -65,7 +65,26 @@ In the Elementor editor a native page looks the same as the live page, icons and
 
 You can also choose the page it **Publishes under** (so it sits at an address like `/services/this-page/`), whether it includes the site's header and footer, whether search engines may index it, and whether to publish over an existing page.
 
-A page edited since it was published shows **Changes not live**; **Publish changes** sends them. Images are uploaded to the site's own media library, so the live page doesn't depend on Verbolica.
+A page whose design, title, address or SEO settings changed since it was published shows **Changes not live**; **Publish changes** sends them. Saving a page without changing any of those no longer marks it. Images are uploaded to the site's own media library, so the live page doesn't depend on Verbolica.
+
+## Several pages at once
+
+Tick the box beside each page, then:
+
+- **Publish:** publishes the ticked pages one after another. Pages with nothing to publish yet are left out.
+- **Delete:** deletes the pages from Verbolica, and moves any that are on the live site to the **WordPress trash**, where you can restore them for 30 days. The site's home page and blog page are never trashed; they keep their place in Verbolica and you're told why.
+
+Deleting a single page (**Page settings → Delete page**) works the same way.
+
+## Keep the list in step with the site
+
+**Resync with site** checks every page against the live site. It needs Verbolica Connect 1.73.0, which sites pick up through their normal plugin updates.
+
+- A page trashed, deleted or switched to draft in WordPress stops showing as **Live**.
+- A page that moved to a new address in WordPress gets the new address.
+- Pages on the site that aren't in Verbolica are listed. Tick any you don't want and choose **Move to the trash**. The home page and blog page are shown but can't be ticked.
+
+Resync changes nothing on the site unless you move pages to the trash.
 
 <Callout type="warn" title="Republishing overwrites Elementor edits">
   Publishing again replaces the page in WordPress. Any changes made directly in Elementor since the last publish are lost. Once the client is editing a page in Elementor, make further changes there.
@@ -73,7 +92,7 @@ A page edited since it was published shows **Changes not live**; **Publish chang
 
 ## Site templates and the sitemap
 
-On a site with **Elementor Pro**, **Site templates** designs the header (including mega menus), footer, 404 page, search results and blog templates in the same style. On phones and tablets each mega menu dropdown opens full width, so every dropdown starts at the same left edge. **Sitemap** shows the live site's pages as a map: designed and live, designed but not live, or not designed yet.
+On a site with **Elementor Pro**, **Site templates** designs the header (including mega menus), footer, 404 page, search results and blog templates in the same style. The blog's archive template lists your posts with Elementor's own Archive Posts widget. Your blog page (for example `/blog/`) needs no design: WordPress shows the archive template there. Ask Gail to set up a blog page and she creates it and sets it as the posts page for you. On phones and tablets each mega menu dropdown opens full width, so every dropdown starts at the same left edge. **Sitemap** shows the live site's pages as a map: designed and live, designed but not live, or not designed yet.
 
 ## Credits
 
